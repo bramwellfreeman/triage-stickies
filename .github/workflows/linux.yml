@@ -32,6 +32,7 @@ jobs:
       # needs its setuid sandbox helper set up (installed .debs do this in postinst).
       - name: Set up Chromium sandbox helper for the dev checkout
         run: |
+          npx electron --version   # Electron fetches its binary on first use
           sudo chown root:root node_modules/electron/dist/chrome-sandbox
           sudo chmod 4755 node_modules/electron/dist/chrome-sandbox
 
