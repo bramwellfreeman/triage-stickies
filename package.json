@@ -54,7 +54,10 @@
       "category": "Utility",
       "icon": "build/icon.png",
       "synopsis": "Post-it style desktop notes",
-      "maintainer": "Bramwell Freeman"
+      "description": "Post-it style desktop notes coloured by priority, with checklists, lists and markdown.",
+      "maintainer": "Bramwell Freeman",
+      "executableName": "triage-stickies",
+      "artifactName": "Triage-Stickies-linux-${arch}.${ext}"
     },
     "dmg": {
       "title": "Triage Stickies",

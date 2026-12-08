@@ -170,6 +170,25 @@ app.once('browser-window-created', (_e, win) => {
       const labels = menu.items.map(i => i.label || i.role || i.type);
       check('context menu has priority, text, style, list, font', ['Priority', 'Export', 'Text', 'Style', 'List', 'Font', 'Close Note'].every(l => labels.includes(l)), labels.join(', '));
 
+      if (process.platform !== 'darwin') {
+        // Frameless Linux windows have no menu bar, so Ctrl+N / Ctrl+W are handled in the note.
+        const { BrowserWindow } = require('electron');
+        const before = BrowserWindow.getAllWindows().length;
+        await key('N', ['control']);
+        await sleep(1500);
+        const opened = BrowserWindow.getAllWindows().filter(w => w.noteId && w.noteId !== 'seed');
+        check('Ctrl+N opens a new note (Linux)', BrowserWindow.getAllWindows().length === before + 1 && opened.length === 1);
+        if (opened.length) {
+          await new Promise(r => (opened[0].webContents.isLoading() ? opened[0].webContents.once('did-finish-load', r) : r()));
+          await sleep(300);
+          opened[0].webContents.sendInputEvent({ type: 'keyDown', keyCode: 'W', modifiers: ['control'] });
+          await sleep(800);
+          check('Ctrl+W closes a note (Linux)', opened[0].isDestroyed());
+        }
+        check('Linux window is opaque (no offset shadow)', await js(`document.body.classList.contains('opaque')`));
+        win.focus();
+      }
+
       await sleep(900);
       let n = stored().find(x => x.id === 'seed');
       check('autosaves to notes.json', n.html.includes('buy milk') && n.title === 'Launch checklist' && n.priority === 'medium');
