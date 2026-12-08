@@ -23,6 +23,8 @@ const seed = {
 fs.writeFileSync(path.join(dir, 'notes.json'), JSON.stringify(seed));
 
 const { app, clipboard, dialog } = require('electron');
+// CI runners have no GPU; software rendering keeps capturePage working under Xvfb.
+if (process.env.CI) app.disableHardwareAcceleration();
 const main = require('../src/main.js');
 
 const results = [];
@@ -49,8 +51,12 @@ app.once('browser-window-created', (_e, win) => {
     await sleep(60);
   };
   const shot = async name => {
-    const img = await wc.capturePage();
-    fs.writeFileSync(path.join(shots, `${name}.png`), img.toPNG());
+    try {
+      const img = await wc.capturePage();
+      fs.writeFileSync(path.join(shots, `${name}.png`), img.toPNG());
+    } catch (err) {
+      console.log(`(screenshot ${name} skipped: ${err.message})`);
+    }
   };
   const blocks = () => js(`[...document.getElementById('body').children].map(b => b.classList.contains('li') ? b.dataset.kind + (b.dataset.kind === 'task' ? '[' + b.dataset.checked + ']' : '') + ':' + b.textContent.replace(/\\u200B/g,'') : b.tagName.toLowerCase() + ':' + b.textContent.replace(/\\u200B/g,''))`);
   const stored = () => JSON.parse(fs.readFileSync(path.join(dir, 'notes.json'), 'utf8')).notes;
