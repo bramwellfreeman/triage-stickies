@@ -20,6 +20,17 @@ It's signed by me but not notarized, so macOS warns the first time:
 2. Right-click the app, choose **Open**, then **Open** again.
 3. Still blocked? System Settings → Privacy & Security → **Open Anyway**. Once only.
 
+**Linux** (tested on Ubuntu 24.04, x64 and ARM64):
+
+| | x64 (Intel/AMD) | ARM64 |
+|---|---|---|
+| Ubuntu / Debian | [.deb](https://github.com/bramwellfreeman/triage-stickies/releases/latest/download/Triage-Stickies-linux-amd64.deb) | [.deb](https://github.com/bramwellfreeman/triage-stickies/releases/latest/download/Triage-Stickies-linux-arm64.deb) |
+| Any distro | [AppImage](https://github.com/bramwellfreeman/triage-stickies/releases/latest/download/Triage-Stickies-linux-x86_64.AppImage) | [AppImage](https://github.com/bramwellfreeman/triage-stickies/releases/latest/download/Triage-Stickies-linux-arm64.AppImage) |
+
+- `.deb`: `sudo apt install ./Triage-Stickies-linux-amd64.deb`
+- AppImage: `chmod +x Triage-Stickies-linux-*.AppImage`, then run it. On Ubuntu 22.04 and later it needs
+  `libfuse2` (`sudo apt install libfuse2t64` on 24.04).
+
 ## Run from source
 
 ```sh
@@ -76,7 +87,7 @@ npm run dist:mac     # "dist/Triage Stickies-1.0.0-arm64.dmg" (+ zip)
 npm run dist:linux   # "dist/Triage Stickies-1.0.0.AppImage" and .deb
 ```
 
-Linux builds are best made on Linux. macOS builds are unsigned unless you have
+Linux builds are made and tested on Ubuntu by `.github/workflows/linux.yml`. macOS builds are unsigned unless you have
 a Developer ID, so the first launch needs right-click → Open.
 
 ## Platform notes
