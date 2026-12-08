@@ -1,0 +1,73 @@
+{
+  "name": "triage-stickies",
+  "productName": "Triage Stickies",
+  "version": "1.0.0",
+  "description": "Post-it style desktop notes with priorities, checklists and markdown.",
+  "main": "src/main.js",
+  "author": {
+    "name": "Bramwell Freeman",
+    "url": "https://yelloworange.fun"
+  },
+  "license": "ISC",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "smoke": "electron test/smoke.js",
+    "icon": "electron build/make-icon.js",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.bramwellfreeman.triagestickies",
+    "productName": "Triage Stickies",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "identity": "Apple Development: Bramwell Freeman (NR5D2T2A82)",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "artifactName": "Triage-Stickies-mac.${ext}"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Utility",
+      "icon": "build/icon.png",
+      "synopsis": "Post-it style desktop notes",
+      "maintainer": "Bramwell Freeman"
+    },
+    "dmg": {
+      "title": "Triage Stickies",
+      "artifactName": "Triage-Stickies.dmg"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "homepage": "https://yelloworange.fun/app.html?id=triage-stickies",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bramwellfreeman/triage-stickies.git"
+  }
+}

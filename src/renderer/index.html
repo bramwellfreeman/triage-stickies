@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:">
+<title>Triage Stickies</title>
+<link rel="stylesheet" href="note.css" />
+</head>
+<body>
+  <div class="note" id="note" data-priority="medium" data-font="grotesk" data-size="m">
+    <header class="head">
+      <span class="pri"><i></i><span id="priLabel">Medium priority</span></span>
+      <span class="date" id="date"></span>
+    </header>
+
+    <div class="body" id="body" contenteditable="true" spellcheck="true"></div>
+
+    <form class="linkbar" id="linkbar" hidden>
+      <label for="linkInput">Link</label>
+      <input id="linkInput" type="text" placeholder="https://" autocomplete="off" spellcheck="false" />
+    </form>
+
+    <footer class="foot">
+      <span id="status">Saved</span>
+      <span>Right-click for menu</span>
+    </footer>
+    <div class="grip-resize" id="resize" title="Resize"></div>
+  </div>
+  <script src="markdown.js"></script>
+  <script src="note.js"></script>
+</body>
+</html>
